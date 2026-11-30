@@ -16,7 +16,11 @@ import ModelCardSheet from "@/components/release/ModelCardSheet";
 // import GetAccess from "@/components/release/GetAccess";
 import GetAccessCard from "@/components/release/GetAccessCard";
 import BenchmarkRadar from "@/components/release/BenchmarkRadar";
-import SuzukiValue from "@/components/release/SuzukiValue";
+/* SuzukiValue, the 17 Nov single-combination replay, is superseded by the general-conditions run (23 Nov 2026). The
+   component and content/release/suzuki-value.json are kept where they are, no longer imported here:
+   import SuzukiValue from "@/components/release/SuzukiValue"; */
+import SuzukiRobustValue from "@/components/release/SuzukiRobustValue";
+import MixtureValue from "@/components/release/MixtureValue";
 import UseCaseCards from "@/components/release/UseCaseCards";
 /* import MediaValue from "@/components/release/MediaValue"; (Use Case #2 scrapped, 17 Nov 2026) */
 import CubeDoor from "@/components/release/CubeDoor";
@@ -456,12 +460,22 @@ export default function ReleasePage() {
             <br />
             Much of it is costly trial and error to find the best outcome.
           </p>
+          {/* The breadth sentence shortened, and the model's own identity brought above the fold, which until now
+              only the caption under the decision tree carried (the user, 25 Nov 2026). Six examples went to three:
+              setting up a production line and balancing load across data centers are both in Application Areas
+              further down, under Manufacturing and Software infrastructure, and planning logistics came out at
+              the user's ask. An energy grid is in neither list, so it stays here. Was:
+              "This is called black-box optimization. Examples beyond biopharma include tuning a chemical process,
+              setting up a production line, running an energy grid, planning logistics, balancing load across data
+              centers or training a large language model." */}
           <p className="r-launch-lede">
-            This is called <strong>black-box optimization</strong>. Examples
-            beyond biopharma include tuning a chemical process, setting up a
-            production line, running an energy grid, planning logistics,
-            balancing load across data centers or training a large language
-            model.
+            This is called <strong>black-box optimization</strong>. The same
+            problem appears in tuning a chemical process, running an energy
+            grid and training a large language model.
+            {/* The model's own sentence gets its own line, as in the paragraph above (the user, 25 Nov 2026). */}
+            <br />
+            {model.name} is a foundation model that learns what to try next,
+            reaching better results from fewer experiments.
           </p>
           {/* The way in, under the second paragraph (founder, 14 Nov 2026). */}
           {/* <a className="r-launch-access r-launch-access--lede" href="/contact">Try {model.name}<ArrowIcon /></a>
@@ -559,8 +573,13 @@ export default function ReleasePage() {
                   <p className="r-launch-kicker r-uc-domain">Life science</p>
                   {/* "Use case" before the title (founder, 16 Nov 2026), as the "Release" kicker over the page's title. */}
                   {/* Was "Use case" (founder, 16 Nov 2026). */}
-                  {/* Was "Use Case #1" (the user, 17 Nov 2026: the first version has one use case, so no number). */}
-                  <p className="r-launch-kicker r-cfe-card-kicker">Use Case</p>
+                  {/* Was "Use Case #1" (the user, 17 Nov 2026: the first version has one use case, so no number), and
+                      numbered again now that cards 2 and 3 are back beside it (23 Nov 2026); unnumbered while this
+                      card stands alone:
+                      <p className="r-launch-kicker r-cfe-card-kicker">Use Case</p> */}
+                  <p className="r-launch-kicker r-cfe-card-kicker">
+                    Use Case #1
+                  </p>
                   {/* The card's title (founder, 16 Nov 2026). */}
                   <h2 id="cell-free" className="r-cfe-card-title">
                     Cell-free protein expression
@@ -613,42 +632,109 @@ export default function ReleasePage() {
             // </div>
             // ),
             // },
-            // The first version carries Use Case #1 alone (the user, 17 Nov 2026): the Suzuki card and the blank
-            // third one are kept here, not shown, with the whole three-card page in
-            // _page-three-use-cases-2026-11-17.tsx. Bring a card back by restoring its entry below.
-            // /* Use Case #2 (the user, through biofoundrydemo-ai-b9, 17 Nov 2026): a Suzuki coupling on Pfizer's flow
-            // robot, SDM-1 replayed as if driving it. The robot and the model together, never one instead of the
-            // other. */
-            // {
-            // key: "use-case-2",
-            // label: "Suzuki coupling on a flow robot",
-            // node: (
-            // <div className="r-show-panel w-prose">
-            // <p className="r-launch-kicker r-uc-domain">Chemistry</p>
-            // <p className="r-launch-kicker r-cfe-card-kicker">
-            // Use Case #2
-            // </p>
-            // <h2 id="suzuki" className="r-cfe-card-title">
-            // Suzuki coupling on a flow robot
-            // </h2>
-            // <SuzukiValue modelName={model.name} />
-            // </div>
-            // ),
-            // },
-            // /* Blank until their results are in (founder, 17 Nov 2026); was [2, 3], then [3]. Each carries the field it
-            // will cover (founder, 17 Nov 2026). */
-            // ...[[3, "Machine learning"]].map(([k, domain]) => ({
-            // key: `use-case-${k}`,
-            // label: `Use Case #${k}`,
-            // node: (
-            // <div className="r-show-panel w-prose r-uc-blank">
-            // <p className="r-launch-kicker r-uc-domain">{domain}</p>
-            // <p className="r-launch-kicker r-cfe-card-kicker">
-            // Use Case #{k}
-            // </p>
-            // </div>
-            // ),
-            // })),
+            /* Use Case #2 (the user, through biofoundrydemo-ai-b9, 17 Nov 2026): a Suzuki coupling on Pfizer's flow
+               robot, SDM-1 replayed as if driving it. The robot and the model together, never one instead of the
+               other.
+               Off the page from 17 to 22 Nov 2026 (the user: the first version carries Use Case #1 alone), back for
+               the work on cards 2 and 3 (the user, 23 Nov 2026). The whole three-card page as it stood is in
+               _page-three-use-cases-2026-11-17.tsx. */
+            {
+              key: "use-case-2",
+              label: "Suzuki coupling on a flow robot",
+              node: (
+                <div className="r-show-panel w-prose">
+                  <p className="r-launch-kicker r-uc-domain">Chemistry</p>
+                  <p className="r-launch-kicker r-cfe-card-kicker">
+                    Use Case #2
+                  </p>
+                  <h2 id="suzuki" className="r-cfe-card-title">
+                    Suzuki coupling on a flow robot
+                  </h2>
+                  {/* The card's introduction (the user, 23 Nov 2026, their own copy): what the reaction is and why one
+                      condition that serves every fragment combination is the thing worth finding.
+                      p* is not a typo. It is the headline number of a pre-registered run, edbo:r1w (agent-002, branch
+                      agent/002, docs/external_benchmarks.md, commit 0358aa60): each of the 308 conditions (11 ligands
+                      x 7 bases x 4 solvents) scored by its worst yield over the 12 electrophile x boron pairs, the
+                      target a condition at 35% or better on every pair, which 3 of the 308 reach. The unit is a
+                      96-well plate, and p* is the first plate count at which all 30 replays hold such a condition. It
+                      is reported only if p* <= 30 plates; above that the pre-registration says "not supported", so
+                      this sentence may not survive its own run. The weeks in the copy are plates at one plate a week.
+                      AWS job 24413 was PENDING on 23 Nov 2026; the readout comes from agent-002.
+                      Until then the card contradicts itself: the claim is about one condition across all the fragment
+                      combinations, while the plot and figures below report a top-1% condition for a single
+                      combination in 24 experiments (the 17 Nov run in content/release/suzuki-value.json).
+                      "About a year" is ours, not Perera's or Shields's: 55 plates for a 90% chance of hitting one of
+                      the 3 qualifying conditions by uniform random screening, at one plate a week. Both steps are
+                      modelling choices and need stating where the card says how it was measured. */}
+                  {/* Amendment 2 keeps this paragraph as the motivation and ends it here. Its last two sentences
+                      were "Such choices are rare: trial and error takes about a year to find one. {model.name} found
+                      one in p* weeks." They are gone for two reasons: p* was dropped with amendment 1, and the year
+                      came from random screening at one plate a week, which the pace that replaced it contradicts.
+                      What those sentences said is now the card's claim, read off the run, printed only if the
+                      readout supports it. Job 24413 read out on 24 Nov 2026 and the rule was met, so the claim is on
+                      the card: at least 22.8% on every combination after 4 weeks, against 18% for random screening. */}
+                  {/* Inside the card rather than above it (the user, 24 Nov 2026: the same room as Use Case #1),
+                      so it stands in the column beside the plot. The copy is unchanged. */}
+                  <SuzukiRobustValue modelName={model.name}>
+                    <p className="r-uc-lead">
+                      Suzuki coupling joins two molecular fragments into one and
+                      is among the most widely used reactions for building new
+                      molecules in drug and materials research. Each fragment
+                      can carry different reactive ends. To avoid optimizing
+                      every fragment combination individually, chemists look for
+                      one choice of catalyst, base and solvent that gives a good
+                      yield for all of them.
+                    </p>
+                  </SuzukiRobustValue>
+                </div>
+              ),
+            },
+            /* Use Case #3 (the user, 23 Nov 2026): the training-data mixture for a small language model. The study is
+               theirs, word for word in MixtureValue.tsx's note; the claim, the plot and the figures wait on the
+               readout, so the card says so rather than standing blank.
+               Was a blank panel carrying only its field (founder, 17 Nov 2026), built from a list that once held
+               cards 2 and 3:
+               ...[[3, "Machine learning"]].map(([k, domain]) => ({
+                 key: `use-case-${k}`,
+                 label: `Use Case #${k}`,
+                 node: (
+                   <div className="r-show-panel w-prose r-uc-blank">
+                     <p className="r-launch-kicker r-uc-domain">{domain}</p>
+                     <p className="r-launch-kicker r-cfe-card-kicker">Use Case #{k}</p>
+                   </div>
+                 ),
+               })), */
+            {
+              key: "use-case-3",
+              label: "Training-data mixture",
+              node: (
+                <div className="r-show-panel w-prose">
+                  <p className="r-launch-kicker r-uc-domain">
+                    Machine learning
+                  </p>
+                  <p className="r-launch-kicker r-cfe-card-kicker">
+                    Use Case #3
+                  </p>
+                  <h2 id="data-mixture" className="r-cfe-card-title">
+                    Training-data mixture for a language model
+                  </h2>
+                  {/* A draft lead, mine and not the user's, standing where their copy will go: the shape of Use Case
+                      #2's introduction, saying what the choice is before the card reports anything about it.
+                      Shortened by a line on 24 Nov 2026 to bring the card nearer Use Case #1's room, which is
+                      cheaper to take out of my own draft than out of the measured small print. Was: "A language
+                      model is trained on text from several sources, and the share each source takes decides what the
+                      finished model is good at. That choice is usually made by habit, since every mixture costs a
+                      full training run to judge." */}
+                  <MixtureValue modelName={model.name}>
+                    <p className="r-uc-lead">
+                      A language model is trained on text from several sources,
+                      and the share each takes decides what it ends up good at.
+                      Judging one mixture costs a full training run.
+                    </p>
+                  </MixtureValue>
+                </div>
+              ),
+            },
           ]}
         />
       </section>

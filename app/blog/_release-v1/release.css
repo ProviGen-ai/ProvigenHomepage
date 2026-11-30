@@ -5700,3 +5700,418 @@ body:has(.r-launch--v2 .r-launch-more:empty) .s-footer {
 .r-access-token {
   align-items: center;
 }
+
+/* Use Case #2's introduction (the user, 23 Nov 2026): what a Suzuki coupling is, and why one condition that serves
+   every fragment combination is the thing worth finding. The card's own title sits on the panel's top edge, so this
+   paragraph is the first thing inside the card and carries the space under it. */
+.r-uc-lead {
+  margin: 0 0 1.75rem;
+  max-width: 38rem;
+  font-family: var(--f-serif);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--c-ink);
+}
+/* A figure the copy still waits on, marked while the card is being worked on so a number nobody has filled in cannot
+   read as a finished claim. Delete the rule with the last placeholder. */
+.r-uc-todo {
+  padding: 0 0.15em;
+  border-bottom: 1px dashed var(--c-orange);
+  color: var(--c-orange);
+}
+
+/* Use Case #3 (the user, 23 Nov 2026): the card stands on its study until the replays read out, so it has a note
+   where the other cards have a claim and a plot. .r-cfe is a grid of claim / plot / figures / foot; with only two of
+   those present the card lays out as plain blocks.
+   Only while it has no plot (the user, 24 Nov 2026): with one, it takes the two columns the other cards use.
+   Was `.r-cfe--mixture { display: block }`. */
+.r-cfe--mixture.r-cfe--pending {
+  display: block;
+}
+
+/* Use Case #2 and #3 at the size of Use Case #1 (the user, 24 Nov 2026: "way too big"). Card 1 stands 556px tall and
+   these two stood 958 and 1625. What made them taller was structure rather than content: #3 laid itself out in one
+   column, so its 560x250 plot was drawn at the full width of the card and 516px tall, and both cards carried their
+   introduction above the grid, where it pushes everything below it down.
+   Here both take card 1's two columns, and the work is divided so that neither column is much taller than the other:
+   the introduction, the claim and the small print on the left, the plot and the figures it is read off on the right.
+   A column that is shorter than the plot beside it costs the card nothing. */
+.r-cfe--uc > .r-uc-lead {
+  grid-area: lead;
+  margin-top: 0;
+}
+.r-cfe--uc > .r-uc-preview {
+  grid-area: banner;
+}
+@media (min-width: 901px) {
+  .r-launch--next .r-cfe--uc {
+    /* Nearer to even than Use Case #1's 1.2 / 1.55. These two cards carry more words, and the plot is drawn at
+       whatever width its column has: taking width off it shortens it, which is room the words need. */
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.3fr);
+    grid-template-areas:
+      'banner banner'
+      'lead plot'
+      'claim plot'
+      'foot plot'
+      'foot figures';
+    grid-template-rows: auto auto auto auto auto;
+  }
+  /* The figures sit under the plot, so they keep the left column short enough to balance it. */
+  .r-launch--next .r-cfe--uc .r-cfe-figures {
+    margin-top: 1.25rem;
+  }
+}
+/* The plot is a <figure> inside .w-prose, which gives every figure 2.75rem above and below it. On Use Case #1 that
+   air is what makes the plot column as tall as the words beside it; on these two the words are taller anyway, so the
+   88px is height with nothing in it. The prose rule is .w-prose figure:not(.figure), so taking it back needs the
+   same weight: .r-cfe--uc .r-cfe-plot alone is one step lighter and was ignored. */
+.w-prose .r-cfe--uc .r-cfe-plot {
+  margin-block: 0;
+}
+/* The claim is a sentence on these cards where Use Case #1's is three or four words, so it is set a step smaller. */
+.r-cfe--uc > .r-show-claim {
+  font-size: clamp(1.4rem, 1rem + 1.1vw, 1.85rem);
+}
+@media (min-width: 901px) {
+  .r-launch--next .r-cfe--uc > .r-show-claim {
+    font-size: min(1.85rem, 2.05cqi);
+  }
+}
+/* Three keys on one row rather than two: the plot column is narrower here than on Use Case #1. */
+.r-cfe--uc .r-cfe-legend {
+  gap: 0.3rem 1.1rem;
+  font-size: 0.72rem;
+}
+/* Use Case #3 carries no figures row, so it has no fourth row for the small print to share with the plot. Left on
+   the shared areas, the small print spanned a row the plot also spanned and was pushed below it, which added its
+   whole height to the card. Here it stands beside the plot. */
+@media (min-width: 901px) {
+  .r-launch--next .r-cfe--mixture {
+    grid-template-areas:
+      'banner banner'
+      'lead plot'
+      'claim plot'
+      'foot plot';
+    grid-template-rows: auto auto auto 1fr;
+  }
+}
+/* Use Case #2 divides the same pieces the other way round, because that is what makes its two columns the same
+   height: the three figures under the claim, as on Use Case #1, and the small print under the plot, where it reads
+   as the plot's source note. With the figures on the right the left column stood 90px taller than the right. */
+@media (min-width: 901px) {
+  .r-launch--next .r-cfe--robust {
+    grid-template-areas:
+      'lead plot'
+      'claim plot'
+      'figures plot'
+      'figures foot';
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .r-launch--next .r-cfe--robust .r-cfe-figures {
+    margin-top: 1.75rem;
+  }
+  .r-launch--next .r-cfe--robust .r-cfe-foot {
+    margin-top: 1.25rem;
+  }
+}
+@media (max-width: 900px) {
+  .r-cfe--uc {
+    grid-template-areas: 'banner' 'lead' 'claim' 'plot' 'figures' 'foot';
+  }
+}
+.r-uc-pending {
+  margin: 0 0 1.5rem;
+  max-width: 38rem;
+  font-family: var(--f-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--c-muted);
+}
+.r-cfe--mixture .r-cfe-foot {
+  margin-top: 0;
+}
+
+/* Use Case #2 rebuilt on the general-conditions run (the user, 23 Nov 2026). The lines reuse the plot styles the
+   other cards already use: the model in the page's teal, trial and error as the faint dashed line, the band for the
+   middle of the replays. Only the pieces this plot adds are here. */
+.r-cfe--pending {
+  display: block;
+}
+/* The second claim sentence, which carries the comparison rather than the headline. */
+.r-cfe-after {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--f-serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--c-muted);
+}
+/* The ceiling: the best worst-combination yield any recipe reaches. Drawn, not stated, so the climb has somewhere to
+   climb to. */
+.r-robust-ceiling {
+  stroke-dasharray: 3 4;
+  opacity: 0.6;
+}
+/* All 308 recipes by their worst combination, lying on their side against the right edge. */
+.r-robust-hist {
+  fill: var(--c-muted);
+  opacity: 0.35;
+}
+/* The week the claim is read off. */
+.r-robust-mark {
+  stroke: var(--c-muted);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+  opacity: 0.7;
+}
+/* The band of replays, which was there all along and could not be seen: .r-cfe-band carries both a fill at 14% alpha
+   and opacity 0.14 from two different rules, which multiply to about 2% and leave bare paper. The colour is the one
+   the later rule asks for; only the inherited opacity goes. */
+.r-cfe--robust .r-cfe-band {
+  opacity: 1;
+}
+/* The band's own key: a filled swatch in the band's colour, not the line the other keys draw. */
+.r-cfe--robust .r-cfe-key--runs::before {
+  border-top: none;
+  height: 9px;
+  border-radius: 1px;
+  background: color-mix(in oklab, var(--c-teal-ink) 14%, transparent);
+}
+/* The ceiling's name, which both lines run along by the right-hand end: the paper is laid behind its glyphs so a line
+   passing through it does not strike it out. */
+.r-robust-note {
+  paint-order: stroke fill;
+  stroke: var(--c-paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+/* The other cards' answers are three or four words and are held on one line. These two are sentences, and held on
+   one line they ran out of their column and across the plot beside it. */
+.r-cfe--uc .r-cfe-punch {
+  white-space: normal;
+  text-wrap: balance;
+}
+/* As Use Case #2's earlier figures: three equal columns with labels that wrap, since "trial and error over the same
+   weeks" does not fit the width a number needs. */
+.r-cfe--robust .r-cfe-figures {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 1.5rem;
+}
+.r-cfe--robust .r-cfe-figures dd {
+  white-space: normal;
+  text-wrap: balance;
+}
+
+/* Use Case #3 (the user, 23 Nov 2026): the training-data mixture.
+
+   The three methods are told apart three ways at once — hue, stroke weight and dash — and each line is named at its
+   own end, so nothing here depends on colour alone. The hues were checked with a validator rather than by eye:
+   #2a6669 teal, #8a5509 amber, #9a948c warm grey separate at 15.7 for normal vision and 11.3 under the worst
+   colourblindness simulated, against a target of 8. The validator also marks the teal and the grey as under its
+   chroma floor, which is this palette being deliberately desaturated; repainting the brand for one plot is the wrong
+   trade, and the weight, dash and end labels carry the distinction regardless. */
+.r-uc-preview {
+  margin: 0 0 1.25rem;
+  padding: 0.55rem 0.8rem;
+  border-left: 2px solid var(--c-orange);
+  background: color-mix(in oklab, var(--c-orange) 8%, transparent);
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--c-amber-ink);
+}
+.r-mix-sdm,
+.r-mix-bo,
+.r-mix-rnd {
+  fill: none;
+  stroke-linejoin: round;
+}
+.r-mix-sdm {
+  stroke: var(--c-teal-ink);
+  stroke-width: 2.5;
+}
+.r-mix-bo {
+  stroke: var(--c-amber-ink);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 3;
+}
+.r-mix-rnd {
+  stroke: #9a948c;
+  stroke-width: 1.5;
+  stroke-dasharray: 1.5 3;
+  stroke-linecap: round;
+}
+.r-mix-hit {
+  fill: var(--c-paper);
+  stroke-width: 1.5;
+  stroke-dasharray: none;
+}
+.r-mix-name {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+.r-mix-sdm-text {
+  fill: var(--c-teal-ink);
+}
+.r-mix-bo-text {
+  fill: var(--c-amber-ink);
+}
+.r-mix-rnd-text {
+  fill: var(--c-faint);
+}
+.r-mix-rule {
+  stroke-width: 1;
+}
+.r-mix-rule--default {
+  stroke: var(--c-ink);
+  stroke-dasharray: 4 3;
+  opacity: 0.45;
+}
+.r-mix-rule--best {
+  stroke: var(--c-muted);
+  stroke-dasharray: 2 3;
+  opacity: 0.4;
+}
+/* The pre-registered threshold, a shade more present than the floor beneath it: it is the level the claim beside
+   the plot is about, and the ring sits on it. */
+.r-mix-rule--cut {
+  stroke: var(--c-muted);
+  stroke-dasharray: 4 3;
+  opacity: 0.55;
+}
+.r-mix-key--sdm::before {
+  border-top: 2.5px solid var(--c-teal-ink);
+}
+.r-mix-key--bo::before {
+  border-top: 1.75px dashed var(--c-amber-ink);
+}
+.r-mix-key--rnd::before {
+  border-top: 1.5px dotted #9a948c;
+}
+/* The default mixture's rule, named in the legend instead of on the plot (the user, 24 Nov 2026). The swatch is the
+   rule itself: the same ink, dash and weight, so the key and the line in the plot are plainly the same thing. */
+.r-mix-key--default::before {
+  border-top: 1px dashed var(--c-ink);
+  opacity: 0.45;
+}
+
+/* The two mixtures. One neutral ramp, light to dark, because teal and amber already mean the methods above; the 2px
+   gaps keep neighbouring shares from reading as one block. */
+/* The two mixtures, under the plot in the same column (the user, 24 Nov 2026: the card must take Use Case #1's
+   room). Was a block of its own under the whole card, with a heading of its own, labels above the bars and 22px
+   bars: 180px of height. The heading is gone (the plot it sits under is about mixtures already), the label stands
+   beside its bar rather than over it, and the bars are the height of a line of type. */
+/* .w-prose gives every figure 2.75rem above and below, and this one is a figure inside the plot's figure, so it
+   needs the prose rule's own weight to take that back. */
+.w-prose .r-cfe-plot .r-mix-bars {
+  margin: 1rem 0 0;
+  max-width: 38rem;
+}
+.r-mix-row {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+}
+.r-mix-row + .r-mix-row {
+  margin-top: 0.35rem;
+}
+.r-mix-row-label {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: 0.8rem;
+  line-height: 1.25;
+  color: var(--c-ink);
+}
+.r-mix-bar {
+  display: block;
+  width: 100%;
+  height: 16px;
+}
+.r-mix-seg--0 {
+  fill: #c9c3ba;
+}
+.r-mix-seg--1 {
+  fill: #a9a299;
+}
+.r-mix-seg--2 {
+  fill: #8a847b;
+}
+.r-mix-seg--3 {
+  fill: #6b6762;
+}
+.r-mix-seg--4 {
+  fill: #4a4742;
+}
+.r-mix-seg-label {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  fill: var(--c-paper);
+}
+.r-mix-seg-label--0,
+.r-mix-seg-label--1 {
+  fill: var(--c-ink);
+}
+.r-mix-bars-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin: 0.55rem 0 0;
+  font-family: var(--f-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--c-muted);
+}
+.r-mix-source-key::before {
+  content: none;
+}
+/* Readouts 2 and 3, under the bars rather than in the claim: they describe the mixture the bars show, and in the
+   claim they ran it to four sentences. Reads as a caption to the bars, a step above the footnote's weight. */
+.r-mix-gain {
+  margin: 0.6rem 0 0;
+  max-width: 34rem;
+  font-family: var(--f-serif);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--c-muted);
+}
+.r-mix-swatch {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.45em;
+  border-radius: 1px;
+  vertical-align: baseline;
+}
+.r-cfe--mixture .r-cfe-foot {
+  margin-top: 1.75rem;
+}
+/* The key's swatches are spans, so they need a background where the segments need a fill. */
+.r-mix-swatch.r-mix-seg--0 {
+  background: #c9c3ba;
+}
+.r-mix-swatch.r-mix-seg--1 {
+  background: #a9a299;
+}
+.r-mix-swatch.r-mix-seg--2 {
+  background: #8a847b;
+}
+.r-mix-swatch.r-mix-seg--3 {
+  background: #6b6762;
+}
+.r-mix-swatch.r-mix-seg--4 {
+  background: #4a4742;
+}
+/* A rule's name sits inside the plot, where a line can cross it: the paper is painted behind the glyphs first, so
+   the label stays readable wherever a curve passes through it. */
+.r-mix-rule-label {
+  paint-order: stroke fill;
+  stroke: var(--c-paper);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}

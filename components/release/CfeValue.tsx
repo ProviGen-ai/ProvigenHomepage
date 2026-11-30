@@ -392,9 +392,10 @@ export default function CfeValue({
                 among the formulations they tested: 34.5 + 44 + 29.5 experiments in 3 + 3 + 2.5 rounds, the first round
                 being its 5 starting formulations (median of 10 runs per set). */}
             {/* The two method lines as one (the user, 17 Nov 2026). */}
+            {/* Was "..., {modelName} in batches of 27 as in the paper." (the user, 24 Nov 2026). */}
             Both counted until the first top-1% formulation in each of the
-            campaign&apos;s 3 reagent sets, {modelName} in batches of 27 as in
-            the paper.
+            campaign&apos;s 3 reagent sets. {modelName} ran in batches of 27,
+            following the paper&apos;s methodology.
             <br />
             {/* "(from the paper)" after "min per formulation" removed (founder, 15 Nov 2026). */}
             {/* The interpolation left gaps: "$ 100 /h" (the user, 17 Nov 2026: clean up the text). */}
