@@ -207,7 +207,15 @@ export default function Problem() {
               ),
             )}
           </span>{' '}
-          <span className="p-solution-line">{solution.line}</span>
+          <span className="p-solution-line">
+            {/* The name carries the link, in the site-wide inline treatment (.s-link in app/site.css): it keeps the
+                paragraph's own colour and adds a 1px underline, going teal-ink on hover, so it reads as part of the
+                sentence rather than as a button dropped into it. */}
+            <a className="s-link" href={solution.line.href}>
+              {solution.line.model}
+            </a>
+            {solution.line.rest}
+          </span>
         </p>
       </ProblemScroll>
     </section>

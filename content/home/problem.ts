@@ -74,7 +74,17 @@ export const problem = {
     lines: ['ProviGen helps you get', 'to your target'],
     em: 'faster',
     after: '.',
-    line: 'It’s an active learning model recommending each next experiment for maximal understanding, so your process reaches its target in fewer runs.',
+    /* The model named instead of "It's", with the name itself the link to its release article (the user, 2 Dec
+       2026). This is the first mention of SDM-1 on the home page. `href` repeats RELEASE_PUBLIC_PATH from
+       content/release/index.ts rather than importing it: that module pulls in announcement.json, which has no
+       business in the home page's bundle. Was:
+       line: 'It’s an active learning model recommending each next experiment for maximal understanding, so your
+       process reaches its target in fewer runs.', */
+    line: {
+      model: 'SDM-1',
+      href: '/blog/introducing-sdm-1',
+      rest: ' is an active learning model recommending each next experiment for maximal understanding, so your process reaches its target in fewer runs.',
+    },
   },
   figure: {
     /** For the Pause control's name ("Pause the animation"; it holds the whole stage). The visible
