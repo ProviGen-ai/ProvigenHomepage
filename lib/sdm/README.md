@@ -146,14 +146,19 @@ body it sends is `{email, consent_version, contact_opt_in}`.
   - No 409: since 17 Nov 2026 every accepted request gets the same answer, so
     the form never says whether an address already had a token.
 - **Privacy:** the route never logs or stores the email or the token. The
-  token is shown once in the browser and is not saved there.
+  token is shown once in the browser and is not saved there; since
+  1 Dec 2026 the API emails the full token to the confirmed address after
+  activation.
 - **Same guards as propose:** the kill switch and the draft gate apply.
 
 ## Email confirmation (`/api/sdm1/v1/activate`)
 
-Added 17 Nov 2026 on the user's instruction: the form's token works 20 times
-at once, and the full token (50 a day, 500 in total) comes from a link emailed
-to the address. AWS sends the mail (agent-002: SES, links good for 48 h,
+Added 17 Nov 2026 on the user's instruction: the form's token works at once
+(since 2 Dec 2026: 50 calls a day and 200 in total, from 20 in total), and the
+full token (since 2 Dec 2026: 200 a day, 500 in total, from 50 a day) comes
+from a link emailed to the address. A confirmed `@provigen.ai` address gets
+10,000 in total with no daily cap (1 Dec 2026), which the activation page
+states as a total alone. AWS sends the mail (agent-002: SES, links good for 48 h,
 single use, a newer link voiding the older one).
 
 - **The link** opens `https://provigen.ai/sdm1/activate#<code>`, so the code

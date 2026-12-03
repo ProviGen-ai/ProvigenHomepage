@@ -909,8 +909,8 @@
     },
     {
       "q": "How do I get access?",
-      "a": "Click “Try SDM-1” or “Get access” on this page and enter your email. You receive a personal API token at once: 50 calls a day, 500 in total.",
-      "was": "Access opens later. Join the list and we will contact you. (until 17 Nov 2026: the Get access form issues a token at once)"
+      "a": "Click “Try SDM-1” or “Get access” on this page and enter your email. You receive a personal API token at once: 50 calls a day and 200 in total. Opening the confirmation link sent to that address raises it to 200 a day and 500 in total.",
+      "was": "Click “Try SDM-1” or “Get access” on this page and enter your email. You receive a personal API token at once: 50 calls a day, 500 in total. (until 2 Dec 2026: it gave the confirmed token's allowance for the token issued at once, and both numbers have since been raised on the API) · Access opens later. Join the list and we will contact you. (until 17 Nov 2026: the Get access form issues a token at once)"
     }
   ],
   "contamination": {

@@ -16,7 +16,11 @@ import CopyHandoff from "@/components/release/CopyHandoff";
  * read comes back as `unknown`, and then the button stands exactly as it did before: a failed question must never
  * keep someone from their token.
  *
- * The full token is shown once, with a copy button, and is never stored in the browser.
+ * The full token is shown once on this page, with a copy button, and is never stored in the browser; since
+ * 1 Dec 2026 the API also emails it, with the agent details, to the confirmed address, which the page now says
+ * (relayed from the user by agent-004, 2 Dec 2026). A token whose daily allowance is its whole allowance
+ * (daily_limit >= total_limit, as a provigen.ai address gets: 10,000 in total, no daily cap) has no day count worth
+ * naming, so it states the total alone rather than "10000 calls a day".
  */
 
 type Full = { token: string; daily_limit: number; total_limit: number };
@@ -158,10 +162,15 @@ export default function Activate() {
         </div>
         {/* Was followed by "It replaces the token from the form; a new link replaces this one." (the user,
             17 Nov 2026: leave that out). */}
+        {/* "Shown only once" was true until the API began emailing the token as well (1 Dec 2026), so the page
+            would have been telling the reader to copy something they already have. Was:
+            "Shown only once: copy it now and keep it private. {full.daily_limit} calls a day (the count resets at
+            00:00 UTC), {full.total_limit} in total." */}
         <p className="r-access-note">
-          Shown only once: copy it now and keep it private. {full.daily_limit}{" "}
-          calls a day (the count resets at 00:00 UTC), {full.total_limit} in
-          total.
+          A copy was sent to the confirmed email address. Keep it private.{" "}
+          {full.daily_limit >= full.total_limit
+            ? `${full.total_limit.toLocaleString("en-US")} calls in total.`
+            : `${full.daily_limit} calls a day (the count resets at 00:00 UTC), ${full.total_limit} in total.`}
         </p>
         {/* This page showed a token and nothing else: no address, no documentation, so an agent given it had
             nowhere to call (the user, 18 Nov 2026).

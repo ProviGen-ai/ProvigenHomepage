@@ -140,7 +140,8 @@ export default function GetAccess({ modelName }: { modelName: string }) {
           email,
           token: body.token,
           tier: body.tier === "full" ? "full" : "trial",
-          trial_calls: body.trial_calls ?? 20,
+          /* 200 since the API's raise of 2 Dec 2026 (was 20). Only a fallback: the 201 carries the field. */
+          trial_calls: body.trial_calls ?? 200,
           daily_limit: body.daily_limit,
           total_limit: body.total_limit,
         });
@@ -174,9 +175,14 @@ export default function GetAccess({ modelName }: { modelName: string }) {
         {/* Was "It works {trial_calls} times right away." (the user, 17 Nov 2026, from the model team): the trial
             budget belongs to the address, not to the token, and a repeat request mints a new token on the same
             budget. The 201 always reports the limit, never what is left, so the page states the limit as a limit. */}
+        {/* The daily cap written as text: the 201 carries only `trial_calls`, the total, so the 50 a day the API
+            began enforcing on 2 Dec 2026 has no field to come from and would otherwise go unsaid. It is the one
+            number on this page that cannot follow the answer, so it has to be corrected here if the API changes it.
+            Was: "Each address has up to {issued.trial_calls} calls until it is confirmed." */}
         <p className="r-access-note">
-          Shown only once: copy it now and keep it private. Each address has up
-          to {issued.trial_calls} calls until it is confirmed.
+          Shown only once: copy it now and keep it private. Each address has 50
+          calls a day and up to {issued.trial_calls} in total until it is
+          confirmed.
         </p>
         {/* A token names neither its host nor the documentation, so an agent handed one alone has nothing to call
             (the user, 18 Nov 2026). The block carries the token with the address and the contract link.
@@ -193,7 +199,7 @@ export default function GetAccess({ modelName }: { modelName: string }) {
         <p className="r-access-note r-access-note--mail">
           A confirmation link will follow in the coming days to the address{" "}
           <code className="r-access-mail">{issued.email}</code>. Opening it
-          gives the full token: {issued.daily_limit ?? 50} calls a day (the
+          gives the full token: {issued.daily_limit ?? 200} calls a day (the
           count resets at 00:00 UTC), {issued.total_limit ?? 500} in total.
         </p>
         <div className="r-access-snippet">

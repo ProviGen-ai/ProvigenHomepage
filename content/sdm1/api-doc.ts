@@ -53,7 +53,9 @@ export const apiDoc: { title: string; lede: string; updated: string; sections: S
      exclusive. A single named objective is gone, `mode` and `noise` each belong to one form, and weighted mode
      requires a weight on every objective. Every field note, message and limit below was read from the deployed
      document at api.provigen.ai/openapi.json and from the served messages, never from a summary of them. */
-  updated: '2026-11-20',
+  /* 2 Dec 2026: the token allowances raised on the API (functions 0d93406d), the trial answer's new `daily` block,
+     and the emailed copy of the confirmed token. Read from the deployed document, which is 2.1.0 now. */
+  updated: '2026-12-02',
   sections: [
     {
       id: 'start',
@@ -377,9 +379,12 @@ for _ in range(10):
           kind: 'code',
           lang: 'json',
           caption: 'A trial token',
+          /* The trial answer carries a daily block too, since 1 Dec 2026 (API 2.1.0). Values copied from the live
+             document's own usage_trial example, so the page cannot differ from what the API returns. */
           code: `{
   "tier": "trial",
-  "trial": {"used": 7, "limit": 20, "remaining": 13},
+  "trial": {"used": 7, "limit": 200, "remaining": 193},
+  "daily": {"used": 7, "limit": 50, "remaining": 43, "resets_at": "2026-11-19T00:00:00Z"},
   "trial_pool_open_today": true,
   "per_minute": 10
 }`,
@@ -390,7 +395,7 @@ for _ in range(10):
           caption: 'A confirmed token',
           code: `{
   "tier": "full",
-  "daily": {"used": 12, "limit": 50, "remaining": 38, "resets_at": "2026-11-18T00:00:00Z"},
+  "daily": {"used": 12, "limit": 200, "remaining": 188, "resets_at": "2026-11-19T00:00:00Z"},
   "total": {"used": 120, "limit": 500, "remaining": 380},
   "per_minute": 10
 }`,
@@ -412,7 +417,11 @@ for _ in range(10):
             /* Was 'Batch: 8, or 32 for doe-lhs.' (the user, 20 Nov 2026), for the same reason as the batch row
                above: the exception named a method this page does not document. */
             'Parameters: 24. History: 200 rows. Batch: 8. Body: 256 KB.',
-            'Calls: 10 per minute per token. A trial token is allowed 20 calls, counted against the address it was issued to; a confirmed token is allowed 50 per day, resetting at 00:00 UTC, and 500 in total.',
+            /* Raised on the API on 2 Dec 2026 (functions 0d93406d): the trial allowance from 20 in total to 50 a day
+               and 200 in total, the confirmed one from 50 a day to 200. Was:
+               'Calls: 10 per minute per token. A trial token is allowed 20 calls, counted against the address it was
+               issued to; a confirmed token is allowed 50 per day, resetting at 00:00 UTC, and 500 in total.' */
+            'Calls: 10 per minute per token. A trial token is allowed 50 calls per day and 200 in total, counted against the address it was issued to; a confirmed token is allowed 200 per day and 500 in total. Daily counts reset at 00:00 UTC.',
             /* One bullet for the time budget (the user, 20 Nov 2026: the refusal bullet read as partly redundant
                with this one). It was: the figure for the service's own response time went first — "approximately 54
                seconds, and a larger request takes longer" — as oddly specific for an approximation, leaving only the
@@ -534,7 +543,13 @@ for _ in range(10):
         {
           kind: 'text',
           text:
-            'Tokens are issued by the Get access form on the release page. A token is valid immediately and permits up to 20 calls, counted against the address it was issued to. Opening the confirmation link sent to that address raises the allowance to 50 calls per day, resetting at 00:00 UTC, and 500 calls in total.',
+            /* The new allowances (API, 2 Dec 2026), and the emailed copy of the confirmed token (API, 1 Dec 2026).
+               Was:
+               'Tokens are issued by the Get access form on the release page. A token is valid immediately and permits
+               up to 20 calls, counted against the address it was issued to. Opening the confirmation link sent to
+               that address raises the allowance to 50 calls per day, resetting at 00:00 UTC, and 500 calls in
+               total.' */
+            'Tokens are issued by the Get access form on the release page. A token is valid immediately and permits 50 calls per day and 200 in total, counted against the address it was issued to. Opening the confirmation link sent to that address raises the allowance to 200 calls per day and 500 calls in total; daily counts reset at 00:00 UTC. The confirmed token is shown on the activation page and sent to that address by email.',
         },
       ],
     },

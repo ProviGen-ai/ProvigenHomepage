@@ -503,7 +503,9 @@ async function tokens(request: Request, env: SdmEnv, development: boolean, fetch
     return json(201, {
       token: body.token,
       tier: body.tier === 'full' ? 'full' : 'trial',
-      trial_calls: isNumber(body.trial_calls) ? body.trial_calls : 20,
+      /* The fallback is only for an answer that omits the field; AWS has sent it since the route existed. Raised
+         from 20 with the API's own raise on 2 Dec 2026, so a silent fallback cannot understate the allowance. */
+      trial_calls: isNumber(body.trial_calls) ? body.trial_calls : 200,
       ...(isNumber(body.daily_limit) ? { daily_limit: body.daily_limit } : {}),
       ...(isNumber(body.total_limit) ? { total_limit: body.total_limit } : {}),
     });
