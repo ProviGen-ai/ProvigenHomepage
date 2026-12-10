@@ -675,7 +675,10 @@ export default function ReleasePage() {
                       the card: at least 22.8% on every combination after 4 weeks, against 18% for random screening. */}
                   {/* Inside the card rather than above it (the user, 24 Nov 2026: the same room as Use Case #1),
                       so it stands in the column beside the plot. The copy is unchanged. */}
-                  <SuzukiRobustValue modelName={model.name}>
+                  {/* The lead taken out to hold Use Case #1's format and height (the user, 9 Dec 2026: the cards
+                      equal in size, card 1's format kept). Card 1 carries no lead: its claim, plot, figures and
+                      small print stand on their own, and this card's small print already says what a recipe is.
+                      The paragraph is kept here, so putting it back is uncommenting it:
                     <p className="r-uc-lead">
                       Suzuki coupling joins two molecular fragments into one and
                       is among the most widely used reactions for building new
@@ -684,8 +687,8 @@ export default function ReleasePage() {
                       every fragment combination individually, chemists look for
                       one choice of catalyst, base and solvent that gives a good
                       yield for all of them.
-                    </p>
-                  </SuzukiRobustValue>
+                    </p> */}
+                  <SuzukiRobustValue modelName={model.name} />
                 </div>
               ),
             },
@@ -706,7 +709,9 @@ export default function ReleasePage() {
                })), */
             {
               key: "use-case-3",
-              label: "Training-data mixture",
+              /* "Training-data mixture", then "Optimizing AI model training", then "AI model training"
+                 (the user, 10 Dec 2026). */
+              label: "AI training data optimization",
               node: (
                 <div className="r-show-panel w-prose">
                   <p className="r-launch-kicker r-uc-domain">
@@ -715,8 +720,10 @@ export default function ReleasePage() {
                   <p className="r-launch-kicker r-cfe-card-kicker">
                     Use Case #3
                   </p>
+                  {/* Was "Training-data mixture for a language model" (the user, 10 Dec 2026). The id stays
+                      data-mixture: it is the anchor the nav and any existing link use. */}
                   <h2 id="data-mixture" className="r-cfe-card-title">
-                    Training-data mixture for a language model
+                    AI training data optimization
                   </h2>
                   {/* A draft lead, mine and not the user's, standing where their copy will go: the shape of Use Case
                       #2's introduction, saying what the choice is before the card reports anything about it.
@@ -725,13 +732,13 @@ export default function ReleasePage() {
                       model is trained on text from several sources, and the share each source takes decides what the
                       finished model is good at. That choice is usually made by habit, since every mixture costs a
                       full training run to judge." */}
-                  <MixtureValue modelName={model.name}>
+                  {/* The lead taken out with Use Case #2's, for the same reason (the user, 9 Dec 2026). Kept here:
                     <p className="r-uc-lead">
                       A language model is trained on text from several sources,
                       and the share each takes decides what it ends up good at.
                       Judging one mixture costs a full training run.
-                    </p>
-                  </MixtureValue>
+                    </p> */}
+                  <MixtureValue modelName={model.name} />
                 </div>
               ),
             },
