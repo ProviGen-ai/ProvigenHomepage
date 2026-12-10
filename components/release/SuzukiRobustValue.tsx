@@ -347,6 +347,11 @@ export default function SuzukiRobustValue({
      The 35 before it was the study's pre-registered target, which the two methods cross three weeks apart as
      well; the user chose this one. */
   const TARGET = typical ? Math.floor(typical.sdm1_median_by_plate[5]) : 29;
+  /* The top 1% of the pool, drawn as a band and nowhere stated in words (the user, 10 Dec 2026: draw it, change
+     no text). TOP_LEVEL is the study's pre-registered bar, the level the readout counts replays against in
+     no_claim.share_ge_35_by_plate. On this pool it cuts exactly the best three recipes: the histogram holds
+     three at or above it and the next below 30, a gap of nearly eight points. */
+  const TOP_LEVEL = 35;
   const reaches = (series: number[]) => {
     const at = series.findIndex((v) => v >= TARGET - 1e-9);
     return at === -1 ? null : weeks(at + 1);
@@ -489,6 +494,24 @@ export default function SuzukiRobustValue({
                   {w}
                 </text>
               ))}
+            {/* The top 1% of the {data.conditions} recipes, in the same light shade Use Case #3 uses for its
+                own. Its floor is the pre-registered bar and its ceiling is the best any recipe gives, so the band
+                holds exactly the recipes worth having. */}
+            <rect
+              x={M.l}
+              y={y(data.best_possible_worst)}
+              width={W - M.r - M.l}
+              height={y(TOP_LEVEL) - y(data.best_possible_worst)}
+              className="r-cfe-top"
+            />
+            <text
+              x={M.l + 6}
+              y={(y(data.best_possible_worst) + y(TOP_LEVEL)) / 2 + 4}
+              className="r-cfe-note"
+            >
+              Top 1%
+            </text>
+
             {/* The best any recipe can do on its worst combination: the ceiling the whole search is working under.
                 Its name is painted after the lines, further down, since both lines run into it. */}
             <line
@@ -537,6 +560,33 @@ export default function SuzukiRobustValue({
                 10 Dec 2026). The two rings that stood here, at the level the standard method settles on in weeks
                 {matchedAt} and {ourWeeks}, are out again. The scatter itself needs the yield of every recipe each
                 method tried, which this card's readout does not carry; asked for. */}
+
+            {/* Where each line first enters the band, as Use Case #1 rings the point its claim is read from
+                (the user, 10 Dec 2026). Read off the drawn series, so a ring cannot sit anywhere but on its own
+                line. */}
+            {(
+              [
+                ["sdm", typical.sdm1_median_by_plate.slice(0, PLOT_WEEKS)],
+                ["bo", data.bo.median_by_plate],
+              ] as const
+            ).map(([who, series]) => {
+              const at = series.findIndex((v) => v >= TOP_LEVEL - 1e-9);
+              if (at === -1) return null;
+              /* On the riser where the line crosses the band's floor, not on the shelf above it (the user,
+                 10 Dec 2026). A plate's result is held from that week to the next, so the rise happens at the
+                 week of the index and the crossing is the moment it enters the band. */
+              return (
+                <circle
+                  key={who}
+                  cx={x(weeks(at))}
+                  cy={y(TOP_LEVEL)}
+                  r={3.4}
+                  className={
+                    who === "sdm" ? "r-cfe-hit r-cfe-hit--sdm" : "r-cfe-hit"
+                  }
+                />
+              );
+            })}
 
             {/* Each line named where it runs, as Use Case #1 does with "SDM-1" and "Olsen et al." (the user,
                 10 Dec 2026). The legend stays, but identity no longer rests on it alone. The model's name sits

@@ -317,6 +317,18 @@ export default function MixtureValue({
                 y2={y(data.reference.default_val_bpb)}
                 className="r-mix-rule r-mix-rule--default"
               /> */}
+          {/* The qualifying region as a band, as Use Case #1 draws its own top 1% (the user, 10 Dec 2026: a
+              single rule at 2.69 read as a middling level, sitting about half way between where a run starts and
+              the best mixture there is). Everything inside the band is a top-1% mixture, and the band's floor is
+              the best of the {data.screen_mixtures}, so its depth is the whole of what is left to win. The rule
+              stays as its upper edge, which is the level the claim counts runs to. */}
+          <rect
+            x={M.l}
+            y={y(data.reference.cut_val_bpb)}
+            width={W - M.r - M.l}
+            height={y(data.reference.best_val_bpb) - y(data.reference.cut_val_bpb)}
+            className="r-cfe-top"
+          />
           <line
             x1={M.l}
             x2={W - M.r}
@@ -594,7 +606,8 @@ export default function MixtureValue({
             runs TO, and "{boNeverFound} never did", the censoring note the comparator's figure was released
             with. Both are in content/release/mixture-value.json. */}
         Both searched the same {data.screen_mixtures} mixtures, each search
-        repeated {data.replays} times with the medians drawn in the plot.
+        repeated {data.replays} times with medians drawn in the plot. Top 1% results
+        are best {data.good_count} of {data.screen_mixtures}.
         <br />
         Model: a small GPT based on Karpathy&apos;s{" "}
         <a href={NANOGPT_URL} target="_blank" rel="noopener noreferrer">

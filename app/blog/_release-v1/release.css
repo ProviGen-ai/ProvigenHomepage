@@ -5779,6 +5779,12 @@ body:has(.r-launch--v2 .r-launch-more:empty) .s-footer {
 .w-prose .r-cfe--uc .r-cfe-plot {
   margin-block: 0;
 }
+/* Use Case #3's rings on Use Case #2 (the user, 10 Dec 2026): filled with the paper so the line behind does not
+   run through them, rather than the open rings this card had. The stroke stays each method's own colour. */
+.r-cfe--robust .r-cfe-hit {
+  fill: var(--c-paper);
+  stroke-width: 1.5;
+}
 /* The gap between the two lines, shaded as a shadow on the paper rather than in the model's teal (the user,
    10 Dec 2026: parchment, not green). Teal would have read as the model's own colour and so as its territory;
    a warm neutral reads as the distance between the two. */
