@@ -640,7 +640,9 @@ export default function SuzukiRobustValue({
                   is the lowest of a recipe's 12 fragment combinations, so it is the yield every one of them
                   reaches, which is the thing the card is about and the way the figures beneath it are worded.
                   Use Case #1's axis is simply "Yield (g/L)", and this stays as near that as the metric allows. */}
-              Yield on every combination (%)
+              {/* Was "Yield on every combination (%)" (the user, 10 Dec 2026). The unit stays, as on Use Case
+                  #1's "Yield (g/L)", since the ticks carry no other sign of it. */}
+              Minimum yield (%)
             </text>
           </svg>
           <figcaption className="r-cfe-legend">
@@ -704,8 +706,8 @@ export default function SuzukiRobustValue({
             might couple, so its weakest result is the one that decides it. Was: "Both searched the same
             {data.conditions} recipes, scored by the worst of their {data.pairs} fragment combinations." */}
         Both searched the same {data.conditions} recipes. A recipe&apos;s score
-        is its lowest reaction yield across {data.pairs} fragment pairs, the
-        yield it guarantees on any of them.
+        is its lowest reaction yield across {data.pairs} fragment pairs.
+        Optimization goal is robustness of yield across fragments.
         <br />
         {/* The abbreviation set inside the sentence rather than after its full stop, where the user typed it
             (10 Dec 2026) and where it reads as a sentence of its own. This is the form the legend uses. */}
