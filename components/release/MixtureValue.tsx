@@ -200,6 +200,9 @@ const BO_CROSSES = crossing(data.curves.bo);
    two methods finish at the same mixture, so both names ended up on the same point. At run 16 the dashed line is
    still well clear of the model's, and the space above it is empty. */
 const BO_LABEL_AT = 16;
+/* The model's name sits beside the ring where its line enters the band, in place of the right gutter it ended in
+   (the user, 12 Dec 2026). Taken from the crossing itself, so the name cannot drift off the ring. */
+const SDM1_LABEL_AT = crossing(data.curves.sdm1);
 
 /* The two methods, in the order they are named everywhere on the card. */
 const LINES = [
@@ -208,6 +211,7 @@ const LINES = [
     name: null, // the model's own name, supplied at render
     cls: "r-mix-sdm",
     series: data.curves.sdm1,
+    labelRun: SDM1_LABEL_AT,
   },
   /* Bayesian optimization in place of random search (the user, 10 Dec 2026). Same class, so the line keeps the
      dashed treatment the comparator had. Was:
@@ -382,24 +386,20 @@ export default function MixtureValue({
               through it. Below the cut the only thing that crosses is this model's own line, once, going down. */}
           <text
             x={M.l + 4}
-            y={y(data.reference.cut_val_bpb) + 13}
-            className="r-cfe-note r-mix-rule-label"
-          >
-            {/* Was "Top 1% of the {data.screen_mixtures}" (the user, 10 Dec 2026). The pool's size is in the
-                claim and the small print; the rule only has to name the level. */}
-            Top 1%
-          </text>
-          {/* The floor's name sits above its rule, in the band between the two, which is the only clear room: below
-              it there are 13 pixels to the axis. */}
-          <text
-            x={M.l + 4}
             y={y(data.reference.best_val_bpb) - 5}
             className="r-cfe-note r-mix-rule-label"
           >
-            {/* Was "Best of the {data.screen_mixtures}" (the user, 10 Dec 2026). The rule above it still names
-                the pool, so the second label does not have to. */}
-            Best
+            {/* Was "Top 1% of the {data.screen_mixtures}" (the user, 10 Dec 2026). The pool's size is in the
+                claim and the small print; the rule only has to name the level. Moved from under the cut to the
+                floor of the band (the user, 12 Dec 2026), the place "Best" had: it names the whole shaded
+                region, so it reads better at the region's own edge than hung under its top rule. */}
+            Top 1%
           </text>
+          {/* The floor's own name is gone (the user, 12 Dec 2026). Its rule stays: it is the bottom of the band
+              and the level the model's line rides from run 13, and the small print says what the band holds. Was:
+              <text x={M.l + 4} y={y(data.reference.best_val_bpb) - 5} className="r-cfe-note r-mix-rule-label">
+                Best
+              </text> */}
 
           {/* Where a line first reaches that level: the number in the claim, placed on the plot rather than only in
               the text. Random search never reaches it inside the budget, which is the point of the card, so it

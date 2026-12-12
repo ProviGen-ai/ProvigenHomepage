@@ -589,20 +589,22 @@ export default function SuzukiRobustValue({
             })}
 
             {/* Each line named where it runs, as Use Case #1 does with "SDM-1" and "Olsen et al." (the user,
-                10 Dec 2026). The legend stays, but identity no longer rests on it alone. The model's name sits
-                above its own flat stretch after week 6; the standard method's sits at the level it settles on. */}
+                10 Dec 2026). The legend stays, but identity no longer rests on it alone. Both names sit beside
+                the ring where their line enters the band (the user, 12 Dec 2026), under the band's floor, which
+                each line leaves empty from the week it crosses. So each name marks a moment as well as a line. */}
             <text
-              x={x(10.2)}
-              y={y(typical.sdm1_median_by_plate[PLOT_WEEKS - 1]) - 8}
+              x={x(weeks(6.3))}
+              y={y(TOP_LEVEL) + 15}
               className="r-cfe-label r-cfe-label--sdm"
             >
               {modelName}
             </text>
-            {/* Under its own plateau, in the empty half of the plot (the user, 10 Dec 2026). Beside the line
-                it ran into the week-9 and week-10 risers; above the plateau it sat on the line it names. */}
+            {/* Beside the ring where this line enters the band, so the name sits with the moment it marks
+                (the user, 12 Dec 2026: it was out at week 10.6, a long way right of its own dot). Below the
+                band's floor, which is empty from week 9 on, since this line is above it from there. */}
             <text
-              x={x(weeks(10.6))}
-              y={y(data.bo.median_by_plate[PLOT_WEEKS - 1]) + 22}
+              x={x(weeks(9.3))}
+              y={y(TOP_LEVEL) + 15}
               className="r-cfe-label"
             >
               Bayesian optimization
