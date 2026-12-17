@@ -74,7 +74,13 @@ export type SdmPath = 'status' | 'propose' | 'preview' | 'tokens' | 'activate';
 /* "Submitted data requires no cleartext labels for parameters or outcomes." removed from the consent text (the user,
    18 Nov 2026). The sentence granted nothing; the commitment it alluded to stands in the privacy policy. The version
    moves because the wording moved: a stored consent record must name the text that was actually agreed to. */
-export const CONSENT_VERSION = '2026-11-18-draft11';
+// export const CONSENT_VERSION = '2026-11-18-draft11';
+/* The trial allowance in the consent text corrected (the user, 17 Dec 2026): it still said 20 calls, the figure the
+   API served until 2 Dec 2026, when it became 50 a day and 200 in total. Every other live mention on the site had
+   followed that raise; this one is read by the consent sentence alone and was missed. The version moves because the
+   wording moved: a stored consent record must name the text that was actually agreed to, so records written before
+   today keep draft11 and go on naming the sentence those people saw. */
+export const CONSENT_VERSION = '2026-12-17-draft12';
 
 /** The public limits, as lib/sdm/contract.ts PUBLIC_LIMITS (scripts/check-sdm-proxy.mjs keeps them equal). */
 export const LIMITS = { maxParams: 24, maxHistory: 200, maxBatch: 8, maxDesign: 32, maxBodyBytes: 256 * 1024 } as const;

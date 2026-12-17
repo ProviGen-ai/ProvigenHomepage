@@ -16,8 +16,13 @@ import CopyHandoff from "./CopyHandoff";
 
 const API = `${API_BASE}/v1/propose`;
 /* What an unconfirmed token is worth (the user, 17 Nov 2026); AWS sends the real number with the token, and this is
-   the figure the consent text states. */
-const TRIAL_CALLS = 20;
+   the figure the consent text states. Both raised to the API's allowances of 2 Dec 2026 (the user, 17 Dec 2026):
+   the total was still 20 here, the one live place on the site that had not followed that raise, because this pair
+   is read only by the consent sentence and the commit that corrected the rest left it alone. Neither can come from
+   the answer, since the text is shown before a token exists, so both have to be corrected here if the API moves
+   them again. The panel after submission states the same two numbers. */
+const TRIAL_CALLS = 200;
+const TRIAL_CALLS_A_DAY = 50;
 
 /* A trial token at once (the user, 17 Nov 2026): it works `trial_calls` times, and the link emailed to the address
    turns it into the full one on /sdm1/activate. Was { token, daily_limit, total_limit }. */
@@ -270,11 +275,14 @@ export default function GetAccess({ modelName }: { modelName: string }) {
               model was trained on, and the sentence granted nothing and promised nothing. The commitment itself is
               unaffected and still stands in the privacy policy, which says the data is stored with the names of
               parameters and outcomes replaced by position numbers. CONSENT_VERSION becomes 2026-11-18-draft11. */}
+          {/* The allowance corrected from 20 calls to the API's own 50 a day and 200 in total (the user, 17 Dec
+              2026), so CONSENT_VERSION becomes 2026-12-17-draft12. The wording is the panel's. */}
           <br />I consent to ProviGen storing the data submitted with this token
           and using it to operate and benchmark {modelName}. ProviGen retains
           the email address to which the token is issued and sends a
           confirmation link to it; until the address is confirmed, the token is
-          limited to {TRIAL_CALLS} calls.
+          limited to {TRIAL_CALLS_A_DAY} calls a day and {TRIAL_CALLS} in
+          total.
           {/* Further details are set out in the <a href="/privacy">privacy policy</a>. (founder, 16 Nov 2026: no link
               while the policy says nothing about API access) */}
         </span>
